@@ -84,7 +84,8 @@
   .conn.error .dot{ background:var(--red); }
   @keyframes pulse{ 0%,100%{opacity:1;} 50%{opacity:.4;} }
   .conn a{ color:var(--amber); cursor:pointer; text-decoration:none; }
-  .ext-links{ display:flex; gap:8px; padding:0 16px 10px; }
+  .ext-links{ display:grid; grid-template-columns:1fr 1fr; gap:8px; padding:0 16px 10px; }
+  .ext-links a.ext-tall{ grid-column:2; grid-row:1 / span 2; display:flex; align-items:center; justify-content:center; }
   .ext-links a{
     flex:1; text-align:center; padding:7px 8px; border:1px solid var(--line); border-radius:6px;
     color:var(--muted); font-size:11px; text-decoration:none; transition:border-color .15s ease, color .15s ease;
@@ -390,8 +391,9 @@
     <button data-view="derated">Derated Plants</button>
   </div>
   <div class="ext-links">
-    <a class="ext-amber" href="https://colab.research.google.com/drive/1Vb_CQyJVTuTZlruI3bEGTvfl5zhVy6p2" target="_blank" rel="noopener">SO Extractor</a>
-    <a href="https://docs.google.com/spreadsheets/d/1g9ov9yH4QARlaqeSw2WrK7QWuxXSzBYzIVNXsCDlMpU/edit?usp=sharing" target="_blank" rel="noopener">DB Sheets</a>
+    <a class="ext-amber" href="https://colab.research.google.com/drive/1fNx3n5bH0y2YwNxc-rO1SUVqu8_QVESB" target="_blank" rel="noopener" title="IEMOP SO Advisory Extractor (Power BI)">SO Extractor</a>
+    <a class="ext-tall" href="https://docs.google.com/spreadsheets/d/1g9ov9yH4QARlaqeSw2WrK7QWuxXSzBYzIVNXsCDlMpU/edit?usp=sharing" target="_blank" rel="noopener">DB Sheets</a>
+    <a class="ext-amber" href="https://colab.research.google.com/drive/1Xc2t1xEJzXHAaxJy_0v2QoTSLQrl4XQF" target="_blank" rel="noopener" title="IEMOP MPI Advisories CSV Extractor (backup when Power BI is down)">MPI Extractor</a>
   </div>
   <div class="conn" id="connStatus">
     <span class="dot"></span><span id="connText">Not connected</span>
