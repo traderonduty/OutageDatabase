@@ -423,7 +423,7 @@
       <span class="date-range-sep">to</span>
       <span class="date-input-wrap"><input type="date" id="dateTo" title="To"><svg class="date-input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg></span>
       <button class="date-range-clear" id="dateRangeClear" title="Clear date range" onclick="clearDateRange()">×</button>
-      <button class="btn primary toolbar-copy-btn" onclick="openResourceIdCopyModal()" title="Copy Resource ID and Outage Type for the rows currently shown">Copy Outage</button>
+      <button class="btn primary toolbar-copy-btn" onclick="openResourceIdCopyModal()" title="Copy Resource ID and Outage Type of all Ongoing outages">Copy Outage</button>
       <button class="btn resolve-btn toolbar-capeg-btn" id="copyCapegBtn" onclick="copyCapeg(this)" title="Copy CAPEG_Data columns A–E from row 3 down (no header)">Copy CAPEG</button>
     </div>
   </div>
@@ -1122,7 +1122,9 @@ function render(){
 // ================= OUTAGES =================
 let _resourceIdCopyRows = [];
 function openResourceIdCopyModal(){
-  const rows = getCurrentOutageRows(); // same search+filter+sort as what's on screen, full set (not paginated)
+  // Always Ongoing outages only, whatever the status dropdown is set to.
+  // Search and the Date Out range still apply if you've set them.
+  const rows = getCurrentOutageRows(true).filter(r => r.status === 'Ongoing');
 
   // Collapse duplicate Resource IDs down to just the one with the latest
   // date — a resource can have many historical rows (repeated trips over
@@ -1141,11 +1143,10 @@ function openResourceIdCopyModal(){
   const dedupedRows = [...latestByResourceId.values()].sort((a,b) => b._sortTime - a._sortTime);
 
   _resourceIdCopyRows = dedupedRows.map(r => [r.resourceId || '', r.outageType || '']);
-  const statusLabel = filterValue || 'All statuses';
   const dupeCount = rows.length - dedupedRows.length;
   $('#modalBody').innerHTML = `
     <h2>Resource ID &amp; Outage Type</h2>
-    <div class="desc">${dedupedRows.length} unique Resource ID(s) — ${esc(statusLabel)}${searchTerm ? ' · search filter active' : ''}${(dateFrom || dateTo) ? ' · date range active' : ''}${dupeCount ? ` · ${dupeCount} duplicate row(s) collapsed to their latest occurrence` : ''}. Copy, then paste directly into Excel.</div>
+    <div class="desc">${dedupedRows.length} Ongoing outage(s)${searchTerm ? ' · search filter active' : ''}${(dateFrom || dateTo) ? ' · date range active' : ''}${dupeCount ? ` · ${dupeCount} duplicate row(s) collapsed to their latest occurrence` : ''}. Copy, then paste directly into Excel.</div>
     <div class="copy-table-wrap">
       <table class="copy-preview-table">
         <thead><tr><th>Resource_ID</th><th>Outage_Type</th></tr></thead>
@@ -1171,10 +1172,10 @@ function copyResourceIdTable(btn){
     fallbackCopy(text, done);
   }
 }
-function getCurrentOutageRows(){
+function getCurrentOutageRows(ignoreStatusFilter){
   let rows = dataCache.outages;
   if(searchTerm) rows = rows.filter(r => (r.plantAlias+r.resourceId+r.soAdvisory).toLowerCase().includes(searchTerm));
-  if(filterValue) rows = rows.filter(r => filterValue === 'Restored' ? r.status.startsWith('Restored') : r.status === filterValue);
+  if(filterValue && !ignoreStatusFilter) rows = rows.filter(r => filterValue === 'Restored' ? r.status.startsWith('Restored') : r.status === filterValue);
   if(dateFrom || dateTo){
     // Matched on Date Out (Date In for restoration-only rows), inclusive of both
     // end days. If From is after To, the two are simply treated as swapped.
