@@ -96,6 +96,11 @@
     transition:background .15s ease, border-color .15s ease;
   }
   .ext-links a.ext-amber:hover{ background:rgba(217,164,65,.2); border-color:rgba(217,164,65,.4); }
+  .ext-links a.ext-blue{
+    background:rgba(91,155,213,.12); border-color:rgba(91,155,213,.4); color:var(--blue); font-weight:600;
+    transition:background .15s ease, border-color .15s ease;
+  }
+  .ext-links a.ext-blue:hover{ background:rgba(91,155,213,.2); border-color:rgba(91,155,213,.4); color:var(--blue); }
   .pagination{ display:flex; align-items:center; justify-content:center; gap:14px; padding:16px; }
   .page-indicator{ font-size:12px; color:var(--muted); }
   .ongoing-days{ font-size:10px; color:var(--muted); margin-left:5px; }
@@ -393,7 +398,7 @@
   <div class="ext-links">
     <a class="ext-amber" href="https://colab.research.google.com/drive/1fNx3n5bH0y2YwNxc-rO1SUVqu8_QVESB" target="_blank" rel="noopener" title="IEMOP SO Advisory Extractor (Power BI)">SO Extractor</a>
     <a class="ext-tall" href="https://docs.google.com/spreadsheets/d/1g9ov9yH4QARlaqeSw2WrK7QWuxXSzBYzIVNXsCDlMpU/edit?usp=sharing" target="_blank" rel="noopener">DB Sheets</a>
-    <a class="ext-amber" href="https://colab.research.google.com/drive/1Xc2t1xEJzXHAaxJy_0v2QoTSLQrl4XQF" target="_blank" rel="noopener" title="IEMOP MPI Advisories CSV Extractor (backup when Power BI is down)">MPI Extractor</a>
+    <a class="ext-blue" href="https://colab.research.google.com/drive/1Xc2t1xEJzXHAaxJy_0v2QoTSLQrl4XQF" target="_blank" rel="noopener" title="IEMOP MPI Advisories CSV Extractor (backup when Power BI is down)">[Backup] MPI Extractor</a>
   </div>
   <div class="conn" id="connStatus">
     <span class="dot"></span><span id="connText">Not connected</span>
